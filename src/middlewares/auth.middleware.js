@@ -29,6 +29,9 @@ export const verifyAccessToken = asyncHandler(async (req, _, next) => {
     req.user = user;
     next();
   } catch (error) {
+    if (error.name === "TokenExpiredError") {
+      throw new ApiError(401, "Unauthorized request! Token is exprired");
+    }
     throw new ApiError(500, error.message || "Invalid access token");
   }
 });
