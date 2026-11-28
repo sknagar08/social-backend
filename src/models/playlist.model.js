@@ -18,9 +18,13 @@ const playlistSchema = new Schema(
     owner: {
       type: Schema.Types.ObjectId,
       ref: "User",
+      required: true,
     },
   },
   { timestamps: true }
 );
+
+// Ensure that each user can have unique playlist names
+playlistSchema.index({ owner: 1, name: 1 }, { unique: true });
 
 export const Playlist = model("Playlist", playlistSchema);

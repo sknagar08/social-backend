@@ -13,6 +13,7 @@ import { verifyAccessToken } from "../middlewares/auth.middleware.js";
 export const playlistRouter = Router();
 
 playlistRouter.use(verifyAccessToken);
+
 playlistRouter.route("/").post(createPlaylist);
 playlistRouter
   .route("/:playlistId")
